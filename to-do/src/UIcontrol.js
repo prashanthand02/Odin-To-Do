@@ -1,6 +1,6 @@
 import { ToDoControl, projectControl } from "./applicationLogic.js";
 
-// projectControl.addProject("gym");
+projectControl.addProject("gym");
 function UIsystem() {
     // to add the projects 
     const projectName = document.getElementById(`projectName`);
@@ -15,6 +15,14 @@ function UIsystem() {
         removeProjectBtn.textContent = `X`;
         removeProjectBtn.id = projectControl.projects[i].id;
         project.appendChild(removeProjectBtn);
+
+        removeProjectBtn.addEventListener(`click`, () => {
+            const idx = projectControl.projects.findIndex(project => project.id == removeProjectBtn.id);
+            projectControl.removeProject(idx);
+
+            projectName.innerHTML = ``;
+            UIsystem();
+        })
 
         projectName.appendChild(project);
 

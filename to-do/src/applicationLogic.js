@@ -48,21 +48,17 @@ const projectControl = {
         this.projects.push({
             name: name,
             todos: [],
-            id: crypto.randomUUID,
+            id: crypto.randomUUID(),
         });
     },
 
-    // method to remove project
-    removeProject(name) {
-        if (name == "default") {
+    // method to remove project1);
+    removeProject(idx) {
+        if (projectControl.projects[idx].name == `default`) {
             return;
-        };
-
-        const projectIdx = this.projects.findIndex((project) => project.name == name);
-
-        if (projectIdx !== -1) {
-            this.projects.splice(projectIdx, 1);
-        };
+        }; 
+        
+        this.projects.splice(idx, 1)
     },
     
 };
