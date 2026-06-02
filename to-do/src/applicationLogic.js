@@ -47,7 +47,8 @@ const projectControl = {
     addProject(name) {
         this.projects.push({
             name: name,
-            todos: []
+            todos: [],
+            id: crypto.randomUUID,
         });
     },
 
@@ -70,10 +71,7 @@ projectControl.addProject("default");
 
 // function to add todo's in the project 
 const syncTodosToProjects = () => {
-    // clear all project todo arrays first
     projectControl.projects.forEach(project => project.todos = []);
-    
-    // then rebuild from scratch
     ToDoControl.todoArr.forEach(todo => {
         const projectIdx = projectControl.projects.findIndex(
             project => project.name === todo.project
@@ -82,10 +80,10 @@ const syncTodosToProjects = () => {
         if (projectIdx !== -1) {
             projectControl.projects[projectIdx].todos.push(todo);
         } else {
-            projectControl.projects[0].todos.push(todo); // fallback to default
+            projectControl.projects[0].todos.push(todo);
         }
     });
 };
 
 
-export {ToDoControl, projectControl, syncTodosToProjects};
+export {ToDoControl, projectControl};
