@@ -16,6 +16,8 @@ const ToDoControl = {
     addToDo(title, description, dueDate, priority, project) {
         const newToDo = new MakeToDo(title, description, dueDate, priority, project);
         this.todoArr.push(newToDo);
+
+        syncTodosToProjects();
     },
 
     // method to remove to-do
@@ -51,12 +53,39 @@ const projectControl = {
 
     // method to remove project
     removeProject(name) {
+        if (name == "default") {
+            return;
+        };
+
         const projectIdx = this.projects.findIndex((project) => project.name == name);
 
         if (projectIdx !== -1) {
             this.projects.splice(projectIdx, 1);
         };
     },
+    
+};
+
+projectControl.addProject("default");
+
+// function to add todo's in the project 
+const syncTodosToProjects = () => {
+    // clear all project todo arrays first
+    projectControl.projects.forEach(project => project.todos = []);
+    
+    // then rebuild from scratch
+    ToDoControl.todoArr.forEach(todo => {
+        const projectIdx = projectControl.projects.findIndex(
+            project => project.name === todo.project
+        );
+
+        if (projectIdx !== -1) {
+            projectControl.projects[projectIdx].todos.push(todo);
+        } else {
+            projectControl.projects[0].todos.push(todo); // fallback to default
+        }
+    });
 };
 
 
+export {ToDoControl, projectControl, syncTodosToProjects};
