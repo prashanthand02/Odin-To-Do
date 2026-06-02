@@ -1,3 +1,4 @@
 import { UIsystem } from "./UIcontrol.js";
 
-UIsystem();
+UIsystem.loadProjects();
+UIsystem.loadProjectToDos();

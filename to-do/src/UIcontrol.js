@@ -1,31 +1,90 @@
 import { ToDoControl, projectControl } from "./applicationLogic.js";
 
 projectControl.addProject("gym");
-function UIsystem() {
+projectControl.addProject(`school`)
+ToDoControl.addToDo("homework", null, "tom", "high", "default");
+ToDoControl.addToDo("homework", null, "tom", "high", "default");
+ToDoControl.addToDo("homework", null, "tom", "high", "default");
+
+const UIsystem = {
     // to add the projects 
-    const projectName = document.getElementById(`projectName`);
-    for (let i = 0; i < projectControl.projects.length; i++) {
-        const project = document.createElement(`div`);
+    loadProjects() {
+        const projectName = document.getElementById(`projectName`);
+        for (let i = 0; i < projectControl.projects.length; i++) {
+            const project = document.createElement(`div`);
+            
+            let Name = document.createElement(`p`);
+            Name.classList.add(`nameOfTheProject`);
+            Name.id = projectControl.projects[i].id;
+            Name.textContent = `${projectControl.projects[i].name}`;
+            project.appendChild(Name);
+            
+            const removeProjectBtn = document.createElement(`button`);
+            removeProjectBtn.textContent = `X`;
+            removeProjectBtn.id = projectControl.projects[i].id;
+            project.appendChild(removeProjectBtn);
+
+            removeProjectBtn.addEventListener(`click`, () => {
+                const idx = projectControl.projects.findIndex(project => project.id == removeProjectBtn.id);
+                projectControl.removeProject(idx);
+
+                projectName.innerHTML = ``;
+                UIsystem.loadProjects();
+            });
+
+            projectName.appendChild(project);
+        };
+    },
+
+    //to load the todos 
+    loadProjectToDos() {
+        const todosContainer = document.getElementById(`todos`);
+        const nameOfTheProject = document.querySelectorAll(`.nameOfTheProject`);
         
-        let Name = document.createElement(`p`);
-        Name.textContent = `${projectControl.projects[i].name}`;
-        project.appendChild(Name);
-        
-        const removeProjectBtn = document.createElement(`button`);
-        removeProjectBtn.textContent = `X`;
-        removeProjectBtn.id = projectControl.projects[i].id;
-        project.appendChild(removeProjectBtn);
+        nameOfTheProject.forEach(projectTitle => {
+            projectTitle.addEventListener(`click`, () => {
+                todosContainer.textContent = ``;
+                const idx = projectControl.projects.findIndex(project => project.id == projectTitle.id);
+                const todoList = [...projectControl.projects[idx].todos];
 
-        removeProjectBtn.addEventListener(`click`, () => {
-            const idx = projectControl.projects.findIndex(project => project.id == removeProjectBtn.id);
-            projectControl.removeProject(idx);
+                for (let i = 0; i < todoList.length; i++) {
+                    const todoItem = document.createElement(`div`);
 
-            projectName.innerHTML = ``;
-            UIsystem();
-        })
+                    const tickBtn = document.createElement(`button`);
+                    tickBtn.classList.add(`taskCompleteBtn`);
+                    todoItem.appendChild(tickBtn);
 
-        projectName.appendChild(project);
+                    const nameDiv = document.createElement(`div`);
 
-    };
+                    const todoName = document.createElement(`p`);
+                    todoName.textContent = `${todoList[i].title}`;
+                    nameDiv.appendChild(todoName);
+
+                    const dueDate = document.createElement(`p`);
+                    dueDate.textContent = `${todoList[i].dueDate}`
+                    nameDiv.appendChild(dueDate);
+
+                    todoItem.appendChild(nameDiv);
+
+                    const priorityDisplay = document.createElement(`p`);
+                    priorityDisplay.textContent = `${todoList[i].priority}`;
+                    todoItem.appendChild(priorityDisplay);
+
+                    const updateBtn = document.createElement(`button`);
+                    updateBtn.classList.add(`updateToDoBtn`);
+                    updateBtn.textContent = `updateBtn`;
+                    todoItem.appendChild(updateBtn);
+
+                    const removeToDoBtn = document.createElement(`button`);
+                    removeToDoBtn.classList.add(`removeToDoBtn`);
+                    removeToDoBtn.textContent = `removeBtn`;
+                    todoItem.appendChild(removeToDoBtn);
+
+                    todosContainer.appendChild(todoItem);
+                };
+                
+            });
+        });
+    }
 };
-export { UIsystem } ;
+export { UIsystem } ; 
