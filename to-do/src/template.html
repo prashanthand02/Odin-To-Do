@@ -16,7 +16,7 @@
     </div>
     <div id="todoHeading">
         <p>To-Do List</p>
-        <button>+ Add To-Do</button>
+        <button id="newToDoBtn">+ Add To-Do</button>
     </div>
     <div id="todos"></div>
 
@@ -25,11 +25,46 @@
         <p>Add Proejct</p>
         <button id="closeAddProject">X</button>
         <form id="addProjectForm">
-            <label for="projectName">Name: </label>
-            <input type="text" id="projectName" name="projectName">
+            <div>
+                <label for="projectName">Name: </label>
+                <input type="text" id="projectName" name="projectName">
+            </div>
             <button type="submit">Submit</button>
         </form>
     </dialog>
-    
+
+    <!-- form for adding new to-do's -->
+    <dialog id="newToDodialog">
+        <p>Add New To-Do</p>
+        <button id="closeNewToDo">X</button>
+
+        <form id="newToDoForm">
+            <label for="title">Name: </label>
+            <input type="text" id="title" name="title">
+            
+            <label for="project">Project: </label>
+            <input type="text" name="project" id="project">
+
+            <label for="description">Description: </label>
+            <textarea name="description" id="description"></textarea>
+
+            <label for="dueDate">Due Date: </label>
+            <input type="date" name="dueDate" id="dueDate">
+
+            <label>Priotity:</label>
+            <input type="radio" value="high" id="high" name="priority">
+            <label for="high">High</label>
+
+            <input type="radio" name="medium" id="medium" name="priority">
+            <label for="medium">Medium</label>
+
+            <input type="radio" name="low" id="low" name="priority">
+            <label for="low">Low</label>
+
+            <button type="submit">Submit</button>
+        </form>
+    </dialog>
+
+
 </body>
 </html>

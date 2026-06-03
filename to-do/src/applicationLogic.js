@@ -38,6 +38,7 @@ const ToDoControl = {
         if (todoIdx !== -1) {
             this.todoArr.splice(todoIdx, 1, newListing);
         };
+        syncTodosToProjects();
     },
 };
 
@@ -78,10 +79,10 @@ const syncTodosToProjects = () => {
         if (projectIdx !== -1) {
             projectControl.projects[projectIdx].todos.push(todo);
         } else {
-            projectControl.projects[0].todos.push(todo);
+            projectControl.addProject(todo.project);
         }
     });
 };
 
 
-export {ToDoControl, projectControl, syncTodosToProjects};
+export {ToDoControl, projectControl};
