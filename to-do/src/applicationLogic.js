@@ -21,13 +21,15 @@ const ToDoControl = {
     },
 
     // method to remove to-do
-    removeToDO(name) {
-        const todoIdx = this.todoArr.findIndex((todo) => todo.title == name);
-
+    removeToDo(idx) {
+        const todoIdx = this.todoArr.findIndex((todo) => todo.id == idx);
+        
         if (todoIdx !== -1) {
             this.todoArr.splice(todoIdx, 1);
         };
-    }, 
+        syncTodosToProjects();
+
+    },  
 
     // method to update the to-do
     updateTodo(name, newListing) {
@@ -57,7 +59,7 @@ const projectControl = {
         if (projectControl.projects[idx].name == `default`) {
             return;
         }; 
-        
+
         this.projects.splice(idx, 1)
     },
     
@@ -82,4 +84,4 @@ const syncTodosToProjects = () => {
 };
 
 
-export {ToDoControl, projectControl};
+export {ToDoControl, projectControl, syncTodosToProjects};

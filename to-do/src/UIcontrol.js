@@ -2,9 +2,9 @@ import { ToDoControl, projectControl } from "./applicationLogic.js";
 
 projectControl.addProject("gym");
 projectControl.addProject(`school`)
-ToDoControl.addToDo("homework", null, "tom", "high", "default");
-ToDoControl.addToDo("homework", null, "tom", "high", "default");
-ToDoControl.addToDo("homework", null, "tom", "high", "default");
+ToDoControl.addToDo("homework", null, "tom", "high", "school");
+ToDoControl.addToDo("do dishes", null, "tom", "high", "gym");
+ToDoControl.addToDo("work out", null, "tom", "high", "gym");
 
 const UIsystem = {
     // to add the projects 
@@ -20,6 +20,7 @@ const UIsystem = {
             project.appendChild(Name);
             
             const removeProjectBtn = document.createElement(`button`);
+            removeProjectBtn.classList.add(`removeProjectBtn`);
             removeProjectBtn.textContent = `X`;
             removeProjectBtn.id = projectControl.projects[i].id;
             project.appendChild(removeProjectBtn);
@@ -78,7 +79,14 @@ const UIsystem = {
                     const removeToDoBtn = document.createElement(`button`);
                     removeToDoBtn.classList.add(`removeToDoBtn`);
                     removeToDoBtn.textContent = `removeBtn`;
+                    removeToDoBtn.id = todoList[i].id;
                     todoItem.appendChild(removeToDoBtn);
+
+                    removeToDoBtn.addEventListener(`click`, () => {
+                        ToDoControl.removeToDo(removeToDoBtn.id);
+                        // syncTodosToProjects();
+                        projectTitle.click();
+                    })
 
                     todosContainer.appendChild(todoItem);
                 };
