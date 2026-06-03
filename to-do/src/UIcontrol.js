@@ -10,6 +10,7 @@ const UIsystem = {
     // to add the projects 
     loadProjects() {
         const projectName = document.getElementById(`projectName`);
+        projectName.innerHTML = ``;
         for (let i = 0; i < projectControl.projects.length; i++) {
             const project = document.createElement(`div`);
             
@@ -93,6 +94,32 @@ const UIsystem = {
                 
             });
         });
+    },
+
+    addNewProject() {
+        const newProjectBtn = document.getElementById(`addProjectBtn`);
+        const newProjectDialog = document.getElementById(`addProject`);
+        const closeNewProjectDialog = document.getElementById(`closeAddProject`);
+
+        newProjectBtn.addEventListener(`click`, () => {
+            newProjectDialog.showModal();
+        });
+
+        closeNewProjectDialog.addEventListener(`click`, () => {
+            newProjectDialog.close();
+        });
+
+        const addProjectForm = document.getElementById(`addProjectForm`);
+        addProjectForm.addEventListener(`submit`, (e) => {
+            e.preventDefault();
+            const data = new FormData(e.target);
+            projectControl.addProject(
+                data.get(`projectName`)
+            );
+            newProjectDialog.close();
+
+            this.loadProjects()
+        })
     }
 };
 export { UIsystem } ; 
