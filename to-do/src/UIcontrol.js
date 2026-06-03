@@ -85,7 +85,6 @@ const UIsystem = {
 
                     removeToDoBtn.addEventListener(`click`, () => {
                         ToDoControl.removeToDo(removeToDoBtn.id);
-                        // syncTodosToProjects();
                         projectTitle.click();
                     })
 
@@ -95,60 +94,54 @@ const UIsystem = {
             });
         });
     },
-
-    addNewProject() {
-        const newProjectBtn = document.getElementById(`addProjectBtn`);
-        const newProjectDialog = document.getElementById(`addProject`);
-        const closeNewProjectDialog = document.getElementById(`closeAddProject`);
-
-        newProjectBtn.addEventListener(`click`, () => {
-            newProjectDialog.showModal();
-        });
-
-        closeNewProjectDialog.addEventListener(`click`, () => {
-            newProjectDialog.close();
-        });
-
-        const addProjectForm = document.getElementById(`addProjectForm`);
-        addProjectForm.addEventListener(`submit`, (e) => {
-            e.preventDefault();
-            const data = new FormData(e.target);
-            projectControl.addProject(data.get(`projectName`));
-            newProjectDialog.close();
-            addProjectForm.reset();
-            this.loadProjects();
-        });
-    },
-
-    newToDoform() {
-        const newToDodialog = document.getElementById(`newToDodialog`);
-        const closeNewToDo = document.getElementById(`closeNewToDo`); 
-        const newToDoBtn = document.getElementById(`newToDoBtn`);
-
-        newToDoBtn.addEventListener(`click`, () => {
-            newToDodialog.showModal();
-        });
-
-        closeNewToDo.addEventListener(`click`, () => {
-            newToDodialog.close();
-        });
-
-        const newToDoForm = document.getElementById(`newToDoForm`);
-
-        newToDoForm.addEventListener(`submit`, (e) => {
-            e.preventDefault();
-            const data = new FormData(e.target);
-            ToDoControl.addToDo(
-                data.get(`title`),
-                data.get(`description`),
-                data.get(`dueDate`),
-                data.get(`priority`),
-                data.get(`project`)
-            );
-            newToDodialog.close();
-            newToDoForm.reset();
-            this.loadProjectToDos();
-        });
-    }
+    
+    addNewProject() { 
+         const newProjectBtn = document.getElementById(`addProjectBtn`); 
+         const newProjectDialog = document.getElementById(`addProject`); 
+         const closeNewProjectDialog = document.getElementById(`closeAddProject`); 
+         newProjectBtn.addEventListener(`click`, () => { 
+             newProjectDialog.showModal(); 
+         }); 
+         closeNewProjectDialog.addEventListener(`click`, () => { 
+             newProjectDialog.close(); 
+         }); 
+         const addProjectForm = document.getElementById(`addProjectForm`); 
+         addProjectForm.addEventListener(`submit`, (e) => { 
+             e.preventDefault(); 
+             const data = new FormData(e.target); 
+             projectControl.addProject(data.get(`projectName`)); 
+             newProjectDialog.close(); 
+             addProjectForm.reset(); 
+             this.loadProjects(); 
+             this.loadProjectToDos(); 
+         }); 
+     }, 
+     newToDoform() { 
+         const newToDodialog = document.getElementById(`newToDodialog`); 
+         const closeNewToDo = document.getElementById(`closeNewToDo`); 
+         const newToDoBtn = document.getElementById(`newToDoBtn`); 
+         newToDoBtn.addEventListener(`click`, () => { 
+             newToDodialog.showModal(); 
+         }); 
+         closeNewToDo.addEventListener(`click`, () => { 
+             newToDodialog.close(); 
+         }); 
+         const newToDoForm = document.getElementById(`newToDoForm`); 
+         newToDoForm.addEventListener(`submit`, (e) => { 
+             e.preventDefault(); 
+             const data = new FormData(e.target); 
+             ToDoControl.addToDo( 
+                 data.get(`title`), 
+                 data.get(`description`), 
+                 data.get(`dueDate`), 
+                 data.get(`priority`), 
+                 data.get(`project`) 
+             ); 
+             newToDodialog.close(); 
+             newToDoForm.reset(); 
+             this.loadProjects(); 
+             this.loadProjectToDos(); 
+         });
+     },
 };
 export { UIsystem } ; 

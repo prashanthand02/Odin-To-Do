@@ -61,6 +61,11 @@ const projectControl = {
             return;
         }; 
 
+        const projectName = projectControl.projects[idx].name;
+        ToDoControl.todoArr = ToDoControl.todoArr.filter(
+            todo => todo.project !== projectName
+        );
+
         this.projects.splice(idx, 1)
     },
     
