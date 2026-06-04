@@ -1,4 +1,6 @@
 import { ToDoControl, projectControl, makeToDo } from "./applicationLogic.js";
+import pencilImg from "./imgs/pencil.svg";
+import dustBinImg from "./imgs/dustBin.svg";
 
 projectControl.addProject("gym");
 projectControl.addProject(`school`)
@@ -92,8 +94,10 @@ const UIsystem = {
 
                     const updateBtn = document.createElement(`button`);
                     updateBtn.classList.add(`updateToDoBtn`);
-                    updateBtn.id = todoList[i].id
-                    updateBtn.textContent = `updateBtn`;
+                    updateBtn.id = todoList[i].id;
+                    const updateImg = document.createElement(`img`);
+                    updateImg.src = pencilImg;
+                    updateBtn.appendChild(updateImg);
                     todoItem.appendChild(updateBtn);
 
                     // to open update form 
@@ -114,13 +118,11 @@ const UIsystem = {
                         const newHighPriority = document.getElementById(`newHigh`);
                         const newMediumPriority = document.getElementById(`newMedium`);
                         const newLowPriority = document.getElementById(`newLow`);
-                        const newProject = document.getElementById(`newProject`); 
 
                         //adding exisitg values to the form 
                         newTitle.value = todoList[idx].title;
                         newDescription.value = todoList[idx].description;
                         newDueDate.value = todoList[idx].dueDate;
-                        newProject.value = todoList[idx].project;
                         
                         if (todoList[idx].priority == "high") {
                             newHighPriority.checked = true;
@@ -142,7 +144,7 @@ const UIsystem = {
                         const updatedDescription = data.get(`newDescription`) || todoList[currentIdx].description;
                         const updatedDueDate = data.get(`newDueDate`) || todoList[currentIdx].dueDate;
                         const updatedPriority = data.get(`newPriority`) || todoList[currentIdx].priority;
-                        const updatedProject = data.get(`newProject`) || todoList[currentIdx].project;
+                        const updatedProject = todoList[currentIdx].project;
 
                         const updatedToDo = new makeToDo(updatedTitle, updatedDescription, updatedDueDate, updatedPriority, updatedProject);
 
@@ -156,7 +158,9 @@ const UIsystem = {
                     // to remove to-do from the project 
                     const removeToDoBtn = document.createElement(`button`);
                     removeToDoBtn.classList.add(`removeToDoBtn`);
-                    removeToDoBtn.textContent = `removeBtn`;
+                    const removeBtmImg = document.createElement(`img`);
+                    removeBtmImg.src = dustBinImg;
+                    removeToDoBtn.appendChild(removeBtmImg);
                     removeToDoBtn.id = todoList[i].id;
                     todoItem.appendChild(removeToDoBtn);
 

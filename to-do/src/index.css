@@ -1,0 +1,188 @@
+* { 
+    font-size: 16px;
+    font-weight: 600;
+}
+
+button {
+    font-size: 14px;
+    font-weight: 500;
+    background-color: transparent;
+    color: white;
+    border: none;
+}
+
+body {
+    background-color: rgb(90, 90, 90);
+    margin: 0 25%;
+    color: white;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+#header {
+    display: flex;
+    align-items: center;
+}
+
+#header > p {
+    font-size: 26px;
+}
+
+#header > img {
+    width: 40px;
+    height: 40px;
+}
+
+#projects {
+    display: flex;
+}
+
+#projectName {
+    display: flex;
+    gap: 10px;
+    margin-right: auto;
+    overflow-x: auto;
+}
+
+#projectName::-webkit-scrollbar {
+    width: 6px;
+}
+
+#projectName::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#projectName::-webkit-scrollbar-thumb {
+    background: #888; /* the draggable part */
+    border-radius: 10px;
+}
+
+#projectName > div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    height: 30px;
+    padding: 5px;
+}
+
+#projectName > div:hover {
+    background-color: rgb(192, 192, 192);
+    border-radius: 32px;
+    color: black;
+    cursor: pointer;
+}
+
+#projectName > div > button {
+    height: 30px;
+    width: 30px;
+    background-color: transparent;
+    border: none;
+}
+
+#projectName > div > button:active {
+    background-color: rgb(255, 255, 255);
+    color: black;
+    border: none;
+    border-radius: 50%;
+}
+
+#projects > #addProjectBtn {
+    margin: 0 5px 0 7px;
+    height: 42px;
+    width: 110px;
+    border-radius: 32px;
+}
+
+#projects > #addProjectBtn:hover {
+    background-color: rgb(185, 185, 185);
+    color: black;
+}
+
+#todoHeading {
+    display: flex;
+    align-items: center;
+    margin: 10px 0;
+    padding: 0 5px;
+}
+
+#todoHeading > button {
+    margin-left: auto;
+    padding: 7px;
+    height: 42px;
+    border: none;
+    background-color: transparent;
+    border-radius: 32px;
+}
+
+#todoHeading > button:hover {
+    background-color: rgb(211, 206, 206);
+    color: black;
+}
+
+.todoItems {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: 20px;
+    height: 50px;
+    background-color: rgb(68, 64, 64);
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+    position: relative;
+    border: none;
+}
+
+.todoItems > button > img {
+    width: 25px;
+    height: 25px;
+}
+
+.todoDiv {
+    margin: 10px 0;
+    background-color: rgb(145, 145, 146);
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+    border: none;
+}
+
+.todoDiv > p {
+    margin: 10px;
+}
+
+.taskCompleteBtn {
+    height: 15px;
+    width: 15px;
+    background-color: rgb(255, 165, 165);
+    border: 2px rgb(253, 57, 57) solid;
+    border-radius: 50%;
+    position: absolute;
+    left: 10px;
+}
+
+.activeTickBtn {
+    background-color: rgb(197, 250, 184);
+    border: 2px rgb(129, 255, 129) solid;
+    border-radius: 50%;
+    height: 15px;
+    width: 15px;
+    position: absolute;
+    left: 10px;
+}
+
+.activeToDoName {
+    color: rgb(184, 183, 183);
+    text-decoration: line-through;
+}
+
+.nameDiv {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: auto;
+}
+
+.nameDiv > p {
+    margin: 0;
+}

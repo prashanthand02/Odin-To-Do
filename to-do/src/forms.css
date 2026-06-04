@@ -1,0 +1,105 @@
+#addProject {
+    padding: 10px 20px 10px 20px;
+    height: 170px;
+    border-radius: 32px;
+    border: none;
+    background-color: rgb(49, 49, 65);
+    color: white;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+#addProject > div {
+    display: flex;
+    align-items: center;
+    margin: 0;
+}
+
+.closeBtn {
+    height: 30px;
+    width: 30px;
+    margin-left: auto;
+    color: black;
+    font-size: 18px;
+    color: white;
+    cursor: pointer;
+    text-align: center;
+}
+
+.closeBtn:hover {
+    background-color: rgb(104, 105, 105);
+    color: black;
+    border-radius: 50%;
+}
+
+#addProjectForm {
+    display: flex;
+    flex-direction: column;
+}
+
+#addProjectForm > div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.submitBtn {
+    margin-top: 20px;
+    border: 1px solid white;
+    width: 120px;
+    height: 30px;
+    align-self: center;
+}
+
+#newToDodialog {
+    border-radius: 44px;
+    border: none;
+    background-color: rgb(49, 49, 65);
+    color: white;
+    width: 600px;
+    height: 520px;
+}
+
+#newToDodialog > div {
+    display: flex;
+    align-items: center;
+}
+
+#newToDoForm {
+    display: flex;
+    flex-direction: column;
+}
+
+#newToDoForm > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 10px 0;
+}
+
+#updateToDoDialog {
+    border-radius: 44px;
+    border: none;
+    background-color: rgb(49, 49, 65);
+    color: white;
+    width: 600px;
+    height: 440px;
+}
+
+#updateToDoDialog > div {
+    display: flex;
+    align-items: center;
+}
+
+#updateToDoForm {
+    display: flex;
+    flex-direction: column;
+}
+
+#updateToDoForm > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 10px 0;
+}
