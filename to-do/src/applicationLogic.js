@@ -1,5 +1,5 @@
 // constructor function to make to-do's
-function MakeToDo(title, description, dueDate, priority, project) {
+function makeToDo(title, description, dueDate, priority, project) {
     this.title = title;
     this.description = description;
     this.dueDate = dueDate;
@@ -14,7 +14,7 @@ const ToDoControl = {
 
     // method to add to-do's to the array
     addToDo(title, description, dueDate, priority, project) {
-        const newToDo = new MakeToDo(title, description, dueDate, priority, project);
+        const newToDo = new makeToDo(title, description, dueDate, priority, project);
         this.todoArr.push(newToDo);
 
         syncTodosToProjects();
@@ -32,9 +32,9 @@ const ToDoControl = {
     },  
 
     // method to update the to-do
-    updateTodo(name, newListing) {
-        const todoIdx = this.todoArr.findIndex((todo) => todo.title == name);
-
+    updateTodo(id, newListing) {
+        const todoIdx = this.todoArr.findIndex((todo) => todo.id == id);
+        
         if (todoIdx !== -1) {
             this.todoArr.splice(todoIdx, 1, newListing);
         };
@@ -90,4 +90,4 @@ const syncTodosToProjects = () => {
 };
 
 
-export {ToDoControl, projectControl};
+export {ToDoControl, projectControl, makeToDo};

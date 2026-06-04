@@ -55,16 +55,47 @@
             <input type="radio" value="high" id="high" name="priority">
             <label for="high">High</label>
 
-            <input type="radio" name="medium" id="medium" name="priority">
+            <input type="radio" value="medium" id="medium" name="priority">
             <label for="medium">Medium</label>
 
-            <input type="radio" name="low" id="low" name="priority">
+            <input type="radio" value="low" name="low" id="low" name="priority">
             <label for="low">Low</label>
 
             <button type="submit">Submit</button>
         </form>
     </dialog>
 
+    <!-- form for updating the to-do -->
+    <dialog id="updateToDoDialog">
+        <p>Update To-Do</p>
+        <button id="closeUpdateToDo">X</button>
+
+        <form id="updateToDoForm">
+            <label for="newTitle">Name: </label>
+            <input type="text" id="newTitle" name="newTitle">
+            
+            <label for="newProject">Project: </label>
+            <input type="text" name="newProject" id="newProject">
+
+            <label for="newDescription">Description: </label>
+            <textarea name="newDescription" id="newDescription"></textarea>
+
+            <label for="NewdueDate">Due Date: </label>
+            <input type="date" name="NewdueDate" id="NewdueDate">
+
+            <label>Priotity:</label>
+            <input type="radio" id="newHigh" name="newPriority" value="high">
+            <label for="high">High</label>
+
+            <input type="radio" id="newMedium" name="newPriority" value="medium">
+            <label for="medium">Medium</label>
+
+            <input type="radio" id="newLow" name="newPriority" value="low">
+            <label for="low">Low</label>
+
+            <button type="submit">Submit</button>
+        </form>
+    </dialog>
 
 </body>
 </html>

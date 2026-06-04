@@ -1,4 +1,4 @@
-import { ToDoControl, projectControl } from "./applicationLogic.js";
+import { ToDoControl, projectControl, makeToDo } from "./applicationLogic.js";
 
 projectControl.addProject("gym");
 projectControl.addProject(`school`)
@@ -44,12 +44,14 @@ const UIsystem = {
         const nameOfTheProject = document.querySelectorAll(`.nameOfTheProject`);
         
         nameOfTheProject.forEach(projectTitle => {
+            let currentIdx = null;
             projectTitle.addEventListener(`click`, () => {
                 todosContainer.textContent = ``;
                 const idx = projectControl.projects.findIndex(project => project.id == projectTitle.id);
                 const todoList = [...projectControl.projects[idx].todos];
 
                 for (let i = 0; i < todoList.length; i++) {
+                    const todoDiv = document.createElement(`div`);
                     const todoItem = document.createElement(`div`);
 
                     const tickBtn = document.createElement(`button`);
@@ -74,9 +76,68 @@ const UIsystem = {
 
                     const updateBtn = document.createElement(`button`);
                     updateBtn.classList.add(`updateToDoBtn`);
+                    updateBtn.id = todoList[i].id
                     updateBtn.textContent = `updateBtn`;
                     todoItem.appendChild(updateBtn);
 
+                    // to open update form 
+                    const closeUpdateToDo = document.getElementById(`closeUpdateToDo`);
+                    closeUpdateToDo.addEventListener(`click`, () => updateToDoDialog.close());
+
+                    const updateToDoForm = document.getElementById(`updateToDoForm`);
+
+                    const updateToDoDialog = document.getElementById(`updateToDoDialog`);
+                    updateBtn.addEventListener(`click`, () => {
+                        currentIdx = i;
+                        const idx = todoList.findIndex(todo => todo.id === updateBtn.id)
+                        updateToDoDialog.showModal()
+
+                        const newTitle = document.getElementById(`newTitle`);
+                        const newDescription = document.getElementById(`newDescription`);
+                        const newDueDate = document.getElementById(`NewdueDate`);
+                        const newHighPriority = document.getElementById(`newHigh`);
+                        const newMediumPriority = document.getElementById(`newMedium`);
+                        const newLowPriority = document.getElementById(`newLow`);
+                        const newProject = document.getElementById(`newProject`); 
+
+                        //adding exisitg values to the form 
+                        newTitle.value = todoList[idx].title;
+                        newDescription.value = todoList[idx].description;
+                        newDueDate.value = todoList[idx].dueDate;
+                        newProject.value = todoList[idx].project;
+                        
+                        if (todoList[idx].priority == "high") {
+                            newHighPriority.checked = true;
+                        } else if (todoList[idx].priority == "medium") {
+                            newMediumPriority.checked = true;
+                        } else if (todoList[idx].priority == "low") {
+                            newLowPriority.checked = true;
+                        };
+                    });
+                    const updateToDoform = document.getElementById(`updateToDoForm`);
+                    
+                    updateToDoform.addEventListener(`submit`, (e) => {
+                        e.preventDefault();
+                        const data = new FormData(updateToDoform);
+
+                        const todoId = todoList[currentIdx].id
+
+                        const updatedTitle = data.get(`newTitle`) || todoList[currentIdx].title;
+                        const updatedDescription = data.get(`newDescription`) || todoList[currentIdx].description;
+                        const updatedDueDate = data.get(`newDueDate`) || todoList[currentIdx].dueDate;
+                        const updatedPriority = data.get(`newPriority`) || todoList[currentIdx].priority;
+                        const updatedProject = data.get(`newProject`) || todoList[currentIdx].project;
+
+                        const updatedToDo = new makeToDo(updatedTitle, updatedDescription, updatedDueDate, updatedPriority, updatedProject);
+
+                        ToDoControl.updateTodo(todoId , updatedToDo)
+                        updateToDoDialog.close()
+                        projectTitle.click();
+                        this.loadProjects(); 
+                        this.loadProjectToDos();
+                    });
+
+                    // to remove to-do from the project 
                     const removeToDoBtn = document.createElement(`button`);
                     removeToDoBtn.classList.add(`removeToDoBtn`);
                     removeToDoBtn.textContent = `removeBtn`;
@@ -86,15 +147,22 @@ const UIsystem = {
                     removeToDoBtn.addEventListener(`click`, () => {
                         ToDoControl.removeToDo(removeToDoBtn.id);
                         projectTitle.click();
-                    })
+                    });
+                    
+                    todoDiv.appendChild(todoItem);
 
-                    todosContainer.appendChild(todoItem);
+                    const ToDoDescription = document.createElement(`p`);
+                    ToDoDescription.textContent = `${todoList[i].description}`;
+                    todoDiv.appendChild(ToDoDescription)
+
+                    todosContainer.appendChild(todoDiv);
                 };
                 
             });
         });
     },
     
+    // to add new project 
     addNewProject() { 
          const newProjectBtn = document.getElementById(`addProjectBtn`); 
          const newProjectDialog = document.getElementById(`addProject`); 
@@ -116,32 +184,34 @@ const UIsystem = {
              this.loadProjectToDos(); 
          }); 
      }, 
-     newToDoform() { 
+
+    // to add new to-do
+    newToDoform() { 
          const newToDodialog = document.getElementById(`newToDodialog`); 
          const closeNewToDo = document.getElementById(`closeNewToDo`); 
-         const newToDoBtn = document.getElementById(`newToDoBtn`); 
-         newToDoBtn.addEventListener(`click`, () => { 
-             newToDodialog.showModal(); 
-         }); 
-         closeNewToDo.addEventListener(`click`, () => { 
-             newToDodialog.close(); 
-         }); 
-         const newToDoForm = document.getElementById(`newToDoForm`); 
-         newToDoForm.addEventListener(`submit`, (e) => { 
-             e.preventDefault(); 
-             const data = new FormData(e.target); 
-             ToDoControl.addToDo( 
-                 data.get(`title`), 
-                 data.get(`description`), 
-                 data.get(`dueDate`), 
-                 data.get(`priority`), 
-                 data.get(`project`) 
-             ); 
-             newToDodialog.close(); 
-             newToDoForm.reset(); 
-             this.loadProjects(); 
-             this.loadProjectToDos(); 
-         });
-     },
+        const newToDoBtn = document.getElementById(`newToDoBtn`); 
+        newToDoBtn.addEventListener(`click`, () => { 
+            newToDodialog.showModal(); 
+        }); 
+        closeNewToDo.addEventListener(`click`, () => { 
+            newToDodialog.close(); 
+        }); 
+        const newToDoForm = document.getElementById(`newToDoForm`); 
+        newToDoForm.addEventListener(`submit`, (e) => { 
+            e.preventDefault(); 
+            const data = new FormData(e.target); 
+            ToDoControl.addToDo( 
+                data.get(`title`), 
+                data.get(`description`), 
+                data.get(`dueDate`), 
+                data.get(`priority`), 
+                data.get(`project`) 
+            ); 
+            newToDodialog.close(); 
+            newToDoForm.reset(); 
+            this.loadProjects(); 
+            this.loadProjectToDos(); 
+        });
+    }
 };
 export { UIsystem } ; 
