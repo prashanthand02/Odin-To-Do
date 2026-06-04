@@ -6,8 +6,8 @@
     <title>To-Do</title>
 </head>
 <body>
-    <header>
-        <img>
+    <header id="header">
+        <img src="./imgs/logo.svg">
         <p>To-Do</p>
     </header>
     <div id="projects">
@@ -22,78 +22,108 @@
 
     <!-- form for adding new project  -->
     <dialog id="addProject">
-        <p>Add Proejct</p>
-        <button id="closeAddProject">X</button>
+        <div>
+            <p>Add Proejct</p>
+            <button id="closeAddProject" class="closeBtn">X</button>
+        </div>
         <form id="addProjectForm">
             <div>
-                <label for="projectName">Name: </label>
+                <label for="projectName">Name </label>
                 <input type="text" id="projectName" name="projectName" required>
             </div>
-            <button type="submit">Submit</button>
+            <button type="submit" class="submitBtn">Submit</button>
         </form>
     </dialog>
 
     <!-- form for adding new to-do's -->
     <dialog id="newToDodialog">
-        <p>Add New To-Do</p>
-        <button id="closeNewToDo">X</button>
+        <div>
+            <p>Add New To-Do</p>
+            <button id="closeNewToDo" class="closeBtn">X</button>
+        </div>
 
         <form id="newToDoForm">
-            <label for="title">Name: </label>
-            <input type="text" id="title" name="title" required>
+            <div>
+                <label for="title">Name </label>
+                <input type="text" id="title" name="title" required>
+            </div>
             
-            <label for="project">Project: </label>
-            <input type="text" name="project" id="project" required>
+            <div>
+                <label for="project">Project </label>
+                <input type="text" name="project" id="project" required>
+            </div>
 
-            <label for="description">Description: </label>
-            <textarea name="description" id="description" required></textarea>
+            <div>
+                <label for="description">Description </label>
+                <textarea name="description" id="description" required></textarea>
+            </div>
 
-            <label for="dueDate">Due Date: </label>
-            <input type="date" name="dueDate" id="dueDate" required>
+            <div>
+                <label for="dueDate">Due Date </label>
+                <input type="date" name="dueDate" id="dueDate" required>
+            </div>
 
-            <label>Priotity:</label>
-            <input type="radio" value="high" id="high" name="priority" required>
-            <label for="high">High</label>
+            
+            <div id="priority">
+                <label>Priotity</label>
+                <div>
+                    <input type="radio" value="high" id="high" name="priority" >
+                    <label for="high">High</label>
+                </div>
+                <div>
+                    <input type="radio" value="medium" id="medium" name="priority"  >
+                    <label for="medium">Medium</label>
+                </div>
+                <div>
+                    <input type="radio" value="low" id="low" name="priority" >
+                    <label for="low">Low</label>
+                </div>
+            </div>
 
-            <input type="radio" value="medium" id="medium" name="priority" required >
-            <label for="medium">Medium</label>
-
-            <input type="radio" value="low" name="low" id="low" name="priority" required>
-            <label for="low">Low</label>
-
-            <button type="submit">Submit</button>
+            <button type="submit" class="submitBtn">Submit</button>
         </form>
     </dialog>
 
     <!-- form for updating the to-do -->
     <dialog id="updateToDoDialog">
-        <p>Update To-Do</p>
-        <button id="closeUpdateToDo">X</button>
+        <div>
+            <p>Update To-Do</p>
+            <button id="closeUpdateToDo" class="closeBtn">X</button>
+        </div>
 
         <form id="updateToDoForm">
-            <label for="newTitle">Name: </label>
-            <input type="text" id="newTitle" name="newTitle" required>
-            
-            <label for="newProject">Project: </label>
-            <input type="text" name="newProject" id="newProject" required>
+            <div>
+                <label for="newTitle">Name: </label>
+                <input type="text" id="newTitle" name="newTitle" required>
+            </div>
 
-            <label for="newDescription">Description: </label>
-            <textarea name="newDescription" id="newDescription" required></textarea>
+            <div>
+                <label for="newDescription">Description: </label>
+                <textarea name="newDescription" id="newDescription" required></textarea>
+            </div>
 
-            <label for="NewdueDate">Due Date: </label>
-            <input type="date" name="NewdueDate" id="NewdueDate" required>
+            <div>
+                <label for="NewdueDate">Due Date: </label>
+                <input type="date" name="NewdueDate" id="NewdueDate" required>
+            </div>
 
-            <label>Priotity:</label>
-            <input type="radio" id="newHigh" name="newPriority" value="high" required>
-            <label for="high">High</label>
+            <div id="newPriority">
+                <label>Priotity:</label>
+                <div>
+                    <input type="radio" id="newHigh" name="newPriority" value="high" >
+                    <label for="high">High</label>
+                </div>
+                <div>
+                    <input type="radio" id="newMedium" name="newPriority" value="medium" >
+                    <label for="medium">Medium</label>
+                </div>
+                <div>
+                    <input type="radio" id="newLow" name="newPriority" value="low" >
+                    <label for="low">Low</label>
+                </div>
+            </div>
 
-            <input type="radio" id="newMedium" name="newPriority" value="medium" required>
-            <label for="medium">Medium</label>
-
-            <input type="radio" id="newLow" name="newPriority" value="low" required>
-            <label for="low">Low</label>
-
-            <button type="submit">Submit</button>
+            <button type="submit" class="submitBtn">Submit</button>
         </form>
     </dialog>
 
