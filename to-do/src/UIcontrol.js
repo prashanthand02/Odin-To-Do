@@ -31,7 +31,10 @@ const UIsystem = {
                 projectControl.removeProject(idx);
 
                 projectName.innerHTML = ``;
-                UIsystem.loadProjects();
+                this.loadProjects();
+                this.loadProjectToDos();
+                const todosContainer = document.getElementById(`todos`);
+                todosContainer.innerHTML = ``;
             });
 
             projectName.appendChild(project);
@@ -42,7 +45,6 @@ const UIsystem = {
     loadProjectToDos() {
         const todosContainer = document.getElementById(`todos`);
         const nameOfTheProject = document.querySelectorAll(`.nameOfTheProject`);
-        
         nameOfTheProject.forEach(projectTitle => {
             let currentIdx = null;
             projectTitle.addEventListener(`click`, () => {
@@ -52,17 +54,31 @@ const UIsystem = {
 
                 for (let i = 0; i < todoList.length; i++) {
                     const todoDiv = document.createElement(`div`);
+                    todoDiv.classList.add(`todoDiv`);
                     const todoItem = document.createElement(`div`);
+                    todoItem.classList.add(`todoItems`);
 
                     const tickBtn = document.createElement(`button`);
                     tickBtn.classList.add(`taskCompleteBtn`);
+                    tickBtn.id = todoList[i].id;
                     todoItem.appendChild(tickBtn);
 
                     const nameDiv = document.createElement(`div`);
+                    nameDiv.className = `nameDiv`;
 
                     const todoName = document.createElement(`p`);
                     todoName.textContent = `${todoList[i].title}`;
                     nameDiv.appendChild(todoName);
+
+                    tickBtn.addEventListener(`click`, () => {
+                        if (tickBtn.classList.contains(`activeTickBtn`)) {
+                            tickBtn.className = `taskCompleteBtn`;
+                            todoName.className = ``;
+                        } else {
+                            tickBtn.className = `activeTickBtn`;
+                            todoName.className = `activeToDoName`;
+                        }
+                    });
 
                     const dueDate = document.createElement(`p`);
                     dueDate.textContent = `${todoList[i].dueDate}`

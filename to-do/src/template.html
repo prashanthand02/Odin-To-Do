@@ -12,7 +12,7 @@
     </header>
     <div id="projects">
         <div id="projectName"></div>
-        <button id="addProjectBtn">Add Project</button>
+        <button id="addProjectBtn">+Add Project</button>
     </div>
     <div id="todoHeading">
         <p>To-Do List</p>
@@ -27,7 +27,7 @@
         <form id="addProjectForm">
             <div>
                 <label for="projectName">Name: </label>
-                <input type="text" id="projectName" name="projectName">
+                <input type="text" id="projectName" name="projectName" required>
             </div>
             <button type="submit">Submit</button>
         </form>
@@ -40,25 +40,25 @@
 
         <form id="newToDoForm">
             <label for="title">Name: </label>
-            <input type="text" id="title" name="title">
+            <input type="text" id="title" name="title" required>
             
             <label for="project">Project: </label>
-            <input type="text" name="project" id="project">
+            <input type="text" name="project" id="project" required>
 
             <label for="description">Description: </label>
-            <textarea name="description" id="description"></textarea>
+            <textarea name="description" id="description" required></textarea>
 
             <label for="dueDate">Due Date: </label>
-            <input type="date" name="dueDate" id="dueDate">
+            <input type="date" name="dueDate" id="dueDate" required>
 
             <label>Priotity:</label>
-            <input type="radio" value="high" id="high" name="priority">
+            <input type="radio" value="high" id="high" name="priority" required>
             <label for="high">High</label>
 
-            <input type="radio" value="medium" id="medium" name="priority">
+            <input type="radio" value="medium" id="medium" name="priority" required >
             <label for="medium">Medium</label>
 
-            <input type="radio" value="low" name="low" id="low" name="priority">
+            <input type="radio" value="low" name="low" id="low" name="priority" required>
             <label for="low">Low</label>
 
             <button type="submit">Submit</button>
@@ -72,25 +72,25 @@
 
         <form id="updateToDoForm">
             <label for="newTitle">Name: </label>
-            <input type="text" id="newTitle" name="newTitle">
+            <input type="text" id="newTitle" name="newTitle" required>
             
             <label for="newProject">Project: </label>
-            <input type="text" name="newProject" id="newProject">
+            <input type="text" name="newProject" id="newProject" required>
 
             <label for="newDescription">Description: </label>
-            <textarea name="newDescription" id="newDescription"></textarea>
+            <textarea name="newDescription" id="newDescription" required></textarea>
 
             <label for="NewdueDate">Due Date: </label>
-            <input type="date" name="NewdueDate" id="NewdueDate">
+            <input type="date" name="NewdueDate" id="NewdueDate" required>
 
             <label>Priotity:</label>
-            <input type="radio" id="newHigh" name="newPriority" value="high">
+            <input type="radio" id="newHigh" name="newPriority" value="high" required>
             <label for="high">High</label>
 
-            <input type="radio" id="newMedium" name="newPriority" value="medium">
+            <input type="radio" id="newMedium" name="newPriority" value="medium" required>
             <label for="medium">Medium</label>
 
-            <input type="radio" id="newLow" name="newPriority" value="low">
+            <input type="radio" id="newLow" name="newPriority" value="low" required>
             <label for="low">Low</label>
 
             <button type="submit">Submit</button>
